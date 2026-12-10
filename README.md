@@ -29,6 +29,7 @@ cd app && python3 -m http.server 8000
 |---|---|
 | `app/index.html` | 추천 화면 (번호 뽑기, 용지 표시, 내 번호 검사, 저장·결과 확인) |
 | `app/picker.js` | 번호 생성과 인기 패턴 필터 |
+| `app/picks.js` | 이번 주 추천 번호 (`scripts/make_weekly_picks.mjs`가 생성, 기록은 `data/picks/`) |
 | `app/validate.mjs` | 단위 테스트와 과거 회차 검증 (결과는 `app/validation.js`) |
 | `scripts/fetch_draws.py` | 동행복권 역대 당첨번호 받기 |
 | `analysis/` | 역대 데이터·시험운용 분석 |

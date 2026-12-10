@@ -81,6 +81,8 @@ select,input[type=text]{min-height:44px;font:16px "IBM Plex Sans KR",sans-serif;
 .budget{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:0 0 18px;font-size:15px}
 .budget b{font:800 22px Archivo,"IBM Plex Sans KR",sans-serif;color:var(--red)}
 .sec{scroll-margin-top:16px}
+.src{font-size:14px;font-weight:600;color:var(--red);margin:0 0 8px}
+[hidden]{display:none!important}
 @media(min-width:821px){.slip{position:sticky;top:16px}}
 .ptk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -107,9 +109,11 @@ select,input[type=text]{min-height:44px;font:16px "IBM Plex Sans KR",sans-serif;
   <section class="sec" aria-labelledby="pickH">
     <h2 id="pickH">로또 6/45 · 10게임</h2>
     <p class="mute">무작위로 뽑은 뒤 많은 사람이 고르는 패턴을 걸렀습니다. 당첨 확률은 어떤 조합이든 1/8,145,060으로 같지만, 당첨됐을 때 나눠 가질 사람이 줄어듭니다.</p>
+    <div class="src" id="srcL"></div>
     <div class="tickets" id="tickets" role="list"></div>
     <div class="bar">
       <button class="act ghost" id="again" type="button">로또 다시 뽑기</button>
+      <button class="act ghost" id="resetL" type="button" hidden>추천 번호로 되돌리기</button>
     </div>
   </section>
 
@@ -125,9 +129,11 @@ select,input[type=text]{min-height:44px;font:16px "IBM Plex Sans KR",sans-serif;
   <h2 id="penH">연금복권 720+ · 10장</h2>
   <p class="mute">연금복권은 당첨금이 정해져 있어 인기 번호를 피할 이유가 없습니다. 대신 10장의 끝자리를 0~9로 모두 다르게 해 <b>매주 7등(1,000원) 1장이 반드시 당첨</b>되고, 1~5조에 2장씩 나눴습니다. 장당 기대값은 무작위와 같습니다.</p>
   <p class="mute">연금복권은 조마다 같은 번호가 한 장뿐이라 인기 번호부터 팔립니다. 추천은 매주 목요일 추첨 결과가 나온 직후(저녁 8시 전후)에 갱신되니 일찍 구매하세요. 원하는 번호가 이미 팔렸다면 "연금 다시 뽑기"를 누르세요.</p>
+  <div class="src" id="srcP"></div>
   <div class="pgrid" id="pension"></div>
   <div class="bar">
     <button class="act ghost" id="againP" type="button">연금 다시 뽑기</button>
+    <button class="act ghost" id="resetP" type="button" hidden>추천 번호로 되돌리기</button>
     <button class="act" id="save" type="button">이번 주 번호 저장</button>
     <button class="act ghost" id="copy" type="button">전체 복사</button>
   </div>
@@ -163,13 +169,14 @@ select,input[type=text]{min-height:44px;font:16px "IBM Plex Sans KR",sans-serif;
 import { RULES, flags, generate, checkTicket, makeContext, popularityScore, cryptoRand, generatePension, checkPension, PENSION_PRIZES } from "./picker.js";
 import data from "./data.js";
 import val from "./validation.js";
+import picks from "./picks.js";
 {
   const $ = (id) => document.getElementById(id);
   const ctx = makeContext(data, cryptoRand);
   const byRound = new Map(data.draws.map((d) => [d.r, d]));
   const byPRound = new Map((data.pension || []).map((d) => [d.r, d]));
   const KEY = "lotto-weekly-picks-v1";      // saved history (kept from earlier version)
-  const WEEK = "weekly-current-v1";         // this week's picks, stable until the round changes
+  const WEEK = "weekly-current-v2";         // picks shown this week: the published ones, or the viewer's own redraw
   const color = (n) => n <= 10 ? "#f2b600" : n <= 20 ? "#3fa9e0" : n <= 30 ? "#ef5b5b" : n <= 40 ? "#8f8f96" : "#7cbf2b";
   const ballHtml = (ns, hits = []) => `<div class="balls">${ns.map((n, i) => `<span class="ball${hits.includes(n) ? " hit" : ""}" style="--c:${color(n)};--i:${i}">${n}</span>`).join("")}</div>`;
   const digitHtml = (t, hitSuffix = 0) => `<div class="digits">${[...t.six].map((c, i) => `<span class="dg${i === 5 ? " last" : ""}${hitSuffix && i >= 6 - hitSuffix ? " hit" : ""}">${c}</span>`).join("")}</div>`;
@@ -183,9 +190,17 @@ import val from "./validation.js";
   let week = load(WEEK, {});
   let sel = 0;
   const newLotto = () => generate(10, ctx, cryptoRand).picks;
-  if (week.round !== data.nextRound || !Array.isArray(week.lotto) || week.lotto.length !== 10) { week.round = data.nextRound; week.lotto = newLotto(); }
-  if (week.pRound !== data.nextPensionRound || !Array.isArray(week.pension) || week.pension.length !== 10) { week.pRound = data.nextPensionRound; week.pension = generatePension(cryptoRand); }
+  const pubLotto = () => picks.lottoRound === data.nextRound ? picks.lotto.map((p) => p.slice()) : newLotto();
+  const pubPension = () => picks.pensionRound === data.nextPensionRound ? picks.pension.map((t) => ({ ...t })) : generatePension(cryptoRand);
+  if (week.round !== data.nextRound || !Array.isArray(week.lotto) || week.lotto.length !== 10) { week.round = data.nextRound; week.lotto = pubLotto(); week.ownL = false; }
+  if (week.pRound !== data.nextPensionRound || !Array.isArray(week.pension) || week.pension.length !== 10) { week.pRound = data.nextPensionRound; week.pension = pubPension(); week.ownP = false; }
   store(WEEK, week);
+  function renderSrc() {
+    const pub = `이번 주 추천 번호 (${picks.created} 생성)`;
+    $("srcL").textContent = week.ownL ? "직접 다시 뽑은 번호" : pub;
+    $("srcP").textContent = week.ownP ? "직접 다시 뽑은 번호" : pub;
+    $("resetL").hidden = !week.ownL; $("resetP").hidden = !week.ownP;
+  }
 
   $("whenL").textContent = `로또 제${data.nextRound}회 · ${fmtDate(data.nextDate)} 추첨`;
   if (data.nextPensionRound) $("whenP").textContent = `연금 제${data.nextPensionRound}회 · ${fmtDate(data.nextPensionDate)} 추첨`;
@@ -214,8 +229,10 @@ import val from "./validation.js";
     for (const t of $("tickets").children) t.setAttribute("aria-pressed", String(+t.dataset.i === sel));
     drawSlip();
   });
-  $("again").addEventListener("click", () => { week.lotto = newLotto(); sel = 0; store(WEEK, week); renderLotto(); $("status").textContent = "로또 번호를 새로 뽑았습니다."; });
-  $("againP").addEventListener("click", () => { week.pension = generatePension(cryptoRand); store(WEEK, week); renderPension(); $("status").textContent = "연금복권 번호를 새로 뽑았습니다."; });
+  $("again").addEventListener("click", () => { week.lotto = newLotto(); week.ownL = true; sel = 0; store(WEEK, week); renderLotto(); renderSrc(); });
+  $("againP").addEventListener("click", () => { week.pension = generatePension(cryptoRand); week.ownP = true; store(WEEK, week); renderPension(); renderSrc(); });
+  $("resetL").addEventListener("click", () => { week.lotto = pubLotto(); week.ownL = false; sel = 0; store(WEEK, week); renderLotto(); renderSrc(); });
+  $("resetP").addEventListener("click", () => { week.pension = pubPension(); week.ownP = false; store(WEEK, week); renderPension(); renderSrc(); });
   $("copy").addEventListener("click", async () => {
     const text = `로또 제${week.round}회\n` + week.lotto.map((ns, i) => `${L[i]} ${ns.join(" ")}`).join("\n")
       + `\n\n연금복권 제${week.pRound}회\n` + week.pension.map((t) => `${t.group}조 ${t.six}`).join("\n");
@@ -291,6 +308,7 @@ import val from "./validation.js";
 
   renderLotto();
   renderPension();
+  renderSrc();
   renderSaved();
 }
 </script>
