@@ -1,0 +1,36 @@
+// FRAGMENT ONLY - only the tail of lottery_v31_result.json was pasted
+// (end of raw_draws_pension from round 325 onward, plus source_urls/limits). Not valid JSON.
+      "group": 3,
+      "six": "011391"
+    },
+    "326": { "group": 2, "six": "502733" },
+    "327": { "group": 3, "six": "221540" },
+    "328": { "group": 3, "six": "644513" },
+    "329": { "group": 3, "six": "642752" },
+    "330": { "group": 4, "six": "125905" },
+    "331": { "group": 3, "six": "439582" },
+    "332": { "group": 4, "six": "698740" },
+    "333": { "group": 4, "six": "008973" },
+    "334": { "group": 2, "six": "956029" },
+    "335": { "group": 4, "six": "259311" },
+    "336": { "group": 5, "six": "791034" },
+    "337": { "group": 3, "six": "668912" },
+    "338": { "group": 1, "six": "354154" },
+    "339": { "group": 3, "six": "136515" },
+    "340": { "group": 4, "six": "194892" },
+    "341": { "group": 3, "six": "194929" },
+    "342": { "group": 4, "six": "051131" },
+    "343": { "group": 1, "six": "574169" },
+    "344": { "group": 2, "six": "980317" }
+  },
+  "source_urls": [
+    "https://www.dhlottery.co.kr/lt645/result",
+    "https://www.dhlottery.co.kr/pt720/result",
+    "https://www.yna.co.kr/view/AKR20261128051800002",
+    "https://todaylotto.kr/draws",
+    "https://www.econovill.com/news/articleView.html?idxno=759524",
+    "https://www.noticedev.com/lotto720/rounds/list/?dateEnd=2026-12-03&dateStart=2020-05-07&page=1"
+  ],
+  "scoring_limit": "Original preserved sampler scores do not directly include backtest as a scoring term. Weight adjustment is additive in final score. Portfolio score is not a probability. Pension candidate score is calculated at selection time.",
+  "simulation_limit": "Lotto recent20 uses 180 candidate attempts vs 2200 for published candidates; pension standalone sampling uses a weekly seed and does not reproduce a full 10-ticket portfolio."
+}
