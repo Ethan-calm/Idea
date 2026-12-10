@@ -62,7 +62,8 @@ def lotto_row(x):
         "date": f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:]}",
         "numbers": [x[f"tm{i}WnNo"] for i in range(1, 7)],
         "bonus": x["bnsWnNo"],
-        "total_sales": x.get("rlvtEpsdSumNtslAmt"),
+        "total_sales": x.get("wholEpsdSumNtslAmt"),
+        "round_sales_field": x.get("rlvtEpsdSumNtslAmt"),
     }
     for k in range(1, 6):
         row[f"rank{k}_winners"] = x.get(f"rnk{k}WnNope")
@@ -75,6 +76,8 @@ def lotto_row(x):
 def fetch_lotto():
     path = OUT / "lotto645.json"
     rows = load(path)
+    if any("round_sales_field" not in r for r in rows.values()):
+        rows = {}  # older file without the newer fields: download everything again
     have = set(rows)
     # Round 1 was drawn on 2002-12-07 and there is one draw a week, so estimate the
     # latest round from today's date and step back until the site knows it.
@@ -94,7 +97,7 @@ def fetch_lotto():
             break
         time.sleep(DELAY)
         batch = get_json("/lt645/selectPstLt645InfoNew.do", {"srchDir": "older", "srchCursorLtEpsd": str(oldest)}, "/lt645/result")["data"]["list"]
-    fields = ["round", "date", "numbers", "bonus", "total_sales"] + [f"rank{k}_{t}" for k in range(1, 6) for t in ("winners", "prize")] + ["rank1_auto", "rank1_manual", "rank1_semi"]
+    fields = ["round", "date", "numbers", "bonus", "total_sales", "round_sales_field"] + [f"rank{k}_{t}" for k in range(1, 6) for t in ("winners", "prize")] + ["rank1_auto", "rank1_manual", "rank1_semi"]
     save(path, rows, fields)
     return rows
 
