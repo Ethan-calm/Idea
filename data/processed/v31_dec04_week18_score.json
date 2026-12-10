@@ -1,0 +1,272 @@
+{
+ "source": "lottery_v31_dec04_result.json",
+ "lotto_round": 1253,
+ "pension_round": 345,
+ "lotto": {
+  "draw": [
+   6,
+   12,
+   16,
+   20,
+   32,
+   41
+  ],
+  "bonus": 18,
+  "tickets": [
+   {
+    "model": "균형",
+    "numbers": [
+     4,
+     11,
+     19,
+     31,
+     34,
+     38
+    ],
+    "hit": 0,
+    "matched": [],
+    "rank": null,
+    "prize": 0
+   },
+   {
+    "model": "균형",
+    "numbers": [
+     7,
+     9,
+     18,
+     27,
+     32,
+     42
+    ],
+    "hit": 1,
+    "matched": [
+     32
+    ],
+    "rank": null,
+    "prize": 0
+   },
+   {
+    "model": "혼합",
+    "numbers": [
+     2,
+     15,
+     22,
+     27,
+     34,
+     39
+    ],
+    "hit": 0,
+    "matched": [],
+    "rank": null,
+    "prize": 0
+   },
+   {
+    "model": "혼합",
+    "numbers": [
+     5,
+     13,
+     16,
+     25,
+     36,
+     38
+    ],
+    "hit": 1,
+    "matched": [
+     16
+    ],
+    "rank": null,
+    "prize": 0
+   },
+   {
+    "model": "미출현",
+    "numbers": [
+     3,
+     6,
+     12,
+     17,
+     20,
+     30
+    ],
+    "hit": 3,
+    "matched": [
+     6,
+     12,
+     20
+    ],
+    "rank": 5,
+    "prize": 5000
+   },
+   {
+    "model": "미출현",
+    "numbers": [
+     15,
+     17,
+     30,
+     37,
+     39,
+     43
+    ],
+    "hit": 0,
+    "matched": [],
+    "rank": null,
+    "prize": 0
+   },
+   {
+    "model": "상승",
+    "numbers": [
+     14,
+     16,
+     18,
+     23,
+     28,
+     42
+    ],
+    "hit": 1,
+    "matched": [
+     16
+    ],
+    "rank": null,
+    "prize": 0
+   },
+   {
+    "model": "무작위",
+    "numbers": [
+     10,
+     12,
+     31,
+     38,
+     41,
+     45
+    ],
+    "hit": 2,
+    "matched": [
+     12,
+     41
+    ],
+    "rank": null,
+    "prize": 0
+   },
+   {
+    "model": "동반",
+    "numbers": [
+     1,
+     18,
+     21,
+     28,
+     44,
+     45
+    ],
+    "hit": 0,
+    "matched": [],
+    "rank": null,
+    "prize": 0
+   },
+   {
+    "model": "무작위",
+    "numbers": [
+     6,
+     10,
+     16,
+     25,
+     30,
+     44
+    ],
+    "hit": 2,
+    "matched": [
+     6,
+     16
+    ],
+    "rank": null,
+    "prize": 0
+   }
+  ],
+  "hits_sum": 10,
+  "prize": 5000
+ },
+ "pension": {
+  "draw": "4조 408182",
+  "tickets": [
+   {
+    "model": "추세",
+    "group": 3,
+    "six": "154132",
+    "group_hit": false,
+    "suffix": 1,
+    "prize": 1000
+   },
+   {
+    "model": "혼합",
+    "group": 5,
+    "six": "754319",
+    "group_hit": false,
+    "suffix": 0,
+    "prize": 0
+   },
+   {
+    "model": "추세",
+    "group": 2,
+    "six": "294115",
+    "group_hit": false,
+    "suffix": 0,
+    "prize": 0
+   },
+   {
+    "model": "자리별",
+    "group": 2,
+    "six": "064913",
+    "group_hit": false,
+    "suffix": 0,
+    "prize": 0
+   },
+   {
+    "model": "혼합",
+    "group": 4,
+    "six": "651917",
+    "group_hit": true,
+    "suffix": 0,
+    "prize": 0
+   },
+   {
+    "model": "자리별",
+    "group": 1,
+    "six": "531928",
+    "group_hit": false,
+    "suffix": 0,
+    "prize": 0
+   },
+   {
+    "model": "조별",
+    "group": 1,
+    "six": "635214",
+    "group_hit": false,
+    "suffix": 0,
+    "prize": 0
+   },
+   {
+    "model": "무작위",
+    "group": 3,
+    "six": "716590",
+    "group_hit": false,
+    "suffix": 0,
+    "prize": 0
+   },
+   {
+    "model": "조별",
+    "group": 5,
+    "six": "934761",
+    "group_hit": false,
+    "suffix": 0,
+    "prize": 0
+   },
+   {
+    "model": "무작위",
+    "group": 4,
+    "six": "671236",
+    "group_hit": true,
+    "suffix": 0,
+    "prize": 0
+   }
+  ],
+  "prize": 1000
+ }
+}
