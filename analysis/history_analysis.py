@@ -174,6 +174,7 @@ def popularity():
     return {
         "rounds_used": len(rows),
         "method": "rank4 ratio = 4-match winners / (tickets sold x P(4 match)). 1.0 = as many as random tickets would give.",
+        "per_number_rank4_ratio": per_number,
         "most_picked_numbers": [(n, per_number[n]) for n in ranked[:10]],
         "least_picked_numbers": [(n, per_number[n]) for n in ranked[-10:]],
         "by_count_le31": bucket(lambda ns: sum(n <= 31 for n in ns)),

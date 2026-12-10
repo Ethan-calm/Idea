@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로또 주간 추천</title>
+<meta name="claude:search" content="Weekly Lotto 6/45 number picker that draws random combinations and filters out patterns many players choose, so a winning ticket is less likely to be shared. Shows picks as coloured lottery balls with their marks on a play-slip grid, checks your own numbers, and saves picks to compare with later draws. Lottery number generator, lotto slip, pick sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday tool, honest and calm
+   IDEA the lotto play slip: pink-red printed grid, OMR marks, coloured balls
+   PICTURE this week's tickets as large ball rows, plus the slip grid with the chosen ticket marked
+   COLOUR white paper, slip red #d6204e, ink #17151a, official ball colours; night #141216
+   TYPE Archivo 800 numerals + IBM Plex Sans KR
+   LAYOUT laptop: tickets left, slip right, evidence and tools below; phone: title, tickets, slip, tools */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141216);--ink:light-dark(#17151a,#f1edf0);--mute:light-dark(#5d5760,#aaa2ab);--red:light-dark(#d6204e,#ff5c7f);--tint:light-dark(#fdeef2,#2a1820);--line:light-dark(#f2b8c7,#5a2a39);--panel:light-dark(#faf7f8,#1c191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--red);color:#fff;padding-block:18px}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+h1{font:800 clamp(30px,4.4vw,48px)/1.05 Archivo,"IBM Plex Sans KR",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.when{font-weight:600;white-space:nowrap}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tickets{display:grid;gap:10px}
+.tk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
+.tk:hover{background:var(--tint)}
+.tk[aria-pressed=true]{background:var(--tint);border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.tk:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lbl{font:800 20px Archivo,sans-serif;color:var(--red)}
+.balls{display:flex;flex-wrap:wrap;gap:8px}
+.ball{width:clamp(38px,5.6vw,52px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 clamp(16px,2.2vw,21px) Archivo,sans-serif;color:#fff;text-shadow:0 1px 1px #0005;background:radial-gradient(circle at 34% 30%,#fff9 0 10%,transparent 38%),var(--c);box-shadow:inset 0 -4px 0 #0002}
+.sm .ball{width:34px;font-size:15px}
+.pop{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button.act{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 16px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+button.ghost{background:transparent;color:var(--red)}
+button.act:hover{filter:brightness(1.08)}
+select,input[type=text]{min-height:44px;font:16px "IBM Plex Sans KR",sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.status{font-size:14px;color:var(--mute);min-height:1.5em;margin-top:8px}
+.slip{background:var(--tint);border:2px solid var(--red);border-radius:16px;padding:14px}
+.slip h3{margin:0 0 10px;font-size:15px;color:var(--red);display:flex;justify-content:space-between;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cell{aspect-ratio:3/4;border:1.5px solid var(--red);border-radius:6px;display:grid;place-items:center;font:600 13px Archivo,sans-serif;color:var(--red);background:var(--bg)}
+.cell.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px;font-size:14px}
+.rules li{display:flex;gap:8px}
+.rules li::before{content:"";flex:none;width:14px;height:14px;margin-top:4px;border-radius:3px;background:var(--red);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7l3 3 7-7' stroke='black' stroke-width='2.4' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.panel{background:var(--panel);border-radius:16px;padding:18px}
+.meter{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.track{height:22px;background:color-mix(in srgb,var(--mute) 14%,transparent);border-radius:4px;position:relative}
+.fill{height:100%;border-radius:4px;background:var(--mute)}
+.fill.good{background:var(--red)}
+.track::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--one);border-left:2px dashed var(--ink)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.check{display:flex;flex-wrap:wrap;gap:8px}
+.check input{flex:1 1 14em}
+.out{margin-top:12px;font-size:15px}
+.flag{color:var(--red);font-weight:600}
+.saved{display:grid;gap:12px;margin-top:8px}
+.entry{border-top:1px solid var(--line);padding-top:10px}
+.entry header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px}
+.row{display:grid;grid-template-columns:1.6em auto minmax(0,1fr);align-items:center;gap:6px 12px;margin:6px 0}
+.sm .balls{flex-wrap:nowrap;gap:6px}
+.res{font-size:14px;white-space:nowrap}
+.hit{outline:3px solid var(--ink);outline-offset:2px}
+.hash{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:820px){.main,.split{grid-template-columns:minmax(0,1fr)}.slip{max-width:420px}}
+@media(max-width:420px){.tk{grid-template-columns:1.4em minmax(0,1fr);gap:4px 10px}.pop{grid-column:2;text-align:left}.balls{gap:6px}.sm .ball{width:30px;font-size:13px}.row{grid-template-columns:1.2em auto;}.row .res{grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.ball{animation:drop .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*40ms)}@keyframes drop{from{transform:translateY(-14px) scale(.7);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>로또 주간 추천</h1>
+  <div class="when" id="when">다음 추첨 정보를 불러오는 중</div>
+</div></header>
+
+<main class="band"><div class="wrap main">
+  <section aria-labelledby="pickH">
+    <h2 id="pickH">이번 주 추천 조합</h2>
+    <p class="mute">무작위로 뽑은 뒤, 많은 사람이 고르는 패턴을 걸렀습니다. 당첨 확률은 어떤 조합이든 똑같이 1/8,145,060이지만, 당첨됐을 때 나눠 가질 사람이 줄어듭니다.</p>
+    <div class="tickets" id="tickets" role="list"></div>
+    <div class="bar">
+      <button class="act" id="again" type="button">다시 뽑기</button>
+      <label for="count" class="mute">게임 수</label>
+      <select id="count"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>10</option></select>
+      <button class="act ghost" id="save" type="button">이번 주 번호 저장</button>
+      <button class="act ghost" id="copy" type="button">복사</button>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+  </section>
+
+  <aside class="slip" aria-labelledby="slipH">
+    <h3 id="slipH"><span>용지 표시</span><span id="slipLbl">A</span></h3>
+    <div class="grid" id="grid" aria-hidden="true"></div>
+    <ul class="rules" id="rules"></ul>
+  </aside>
+</div></main>
+
+<section class="band" style="background:var(--panel)"><div class="wrap split">
+  <div>
+    <h2>걸러낸 조합은 실제로 당첨금을 더 나눴습니다</h2>
+    <p id="evText" class="mute"></p>
+    <div id="meters"></div>
+    <p class="mute" style="font-size:14px">1.0(점선) = 모든 표를 무작위로 샀을 때 기대되는 1등 당첨자 수</p>
+  </div>
+  <div>
+    <h2>내 번호 검사</h2>
+    <p class="mute">직접 고른 번호가 인기 패턴에 걸리는지 확인합니다.</p>
+    <form class="check" id="checkForm">
+      <input type="text" id="mine" inputmode="numeric" placeholder="예: 3 11 19 27 38 44" aria-label="번호 6개">
+      <button class="act" type="submit">검사</button>
+    </form>
+    <div class="out" id="checkOut" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>저장한 번호와 결과</h2>
+  <p class="mute">저장할 때 시각과 지문(SHA-256)을 함께 남겨, 추첨 전에 고른 번호임을 확인할 수 있습니다. 이 브라우저에만 저장됩니다.</p>
+  <div class="saved" id="saved"></div>
+  <p class="note">연금복권 720+는 당첨금이 고정이라 이 필터가 효과가 없습니다. 로또는 오락입니다. 정해 둔 예산 안에서만 구매하세요.</p>
+</div></section>
+
+<script type="module">
+import { RULES, flags, generate, checkTicket, makeContext, popularityScore, cryptoRand } from "./picker.js";
+import data from "./data.js";
+import val from "./validation.js";
+{
+  const $ = (id) => document.getElementById(id);
+  const ctx = makeContext(data, cryptoRand);
+  const byRound = new Map(data.draws.map((d) => [d.r, d]));
+  const KEY = "lotto-weekly-picks-v1";
+  const color = (n) => n <= 10 ? "#f2b600" : n <= 20 ? "#3fa9e0" : n <= 30 ? "#ef5b5b" : n <= 40 ? "#8f8f96" : "#7cbf2b";
+  const ballHtml = (ns, hits = []) => `<div class="balls">${ns.map((n, i) => `<span class="ball${hits.includes(n) ? " hit" : ""}" style="--c:${color(n)};--i:${i}">${n}</span>`).join("")}</div>`;
+  const L = "ABCDEFGHIJ";
+  const fmtDate = (s) => { const [y, m, d] = s.split("-").map(Number); return `${y}년 ${m}월 ${d}일`; };
+  const pct = (score) => Math.round((score - 1) * 1000) / 10;
+  let picks = [], sel = 0;
+
+  $("when").textContent = `제${data.nextRound}회 · ${fmtDate(data.nextDate)} 토요일 추첨`;
+  $("grid").innerHTML = Array.from({ length: 45 }, (_, i) => `<div class="cell" data-n="${i + 1}">${i + 1}</div>`).join("");
+  $("rules").innerHTML = RULES.map((r) => `<li>${r.label} 제외</li>`).join("");
+
+  function drawSlip() {
+    const ns = picks[sel] || [];
+    $("slipLbl").textContent = picks.length ? L[sel] : "";
+    for (const c of $("grid").children) c.classList.toggle("on", ns.includes(+c.dataset.n));
+  }
+  function render() {
+    $("tickets").innerHTML = picks.map((ns, i) => {
+      const p = pct(popularityScore(ns, ctx.perNumber));
+      return `<button type="button" class="tk" role="listitem" aria-pressed="${i === sel}" data-i="${i}"><span class="lbl">${L[i]}</span>${ballHtml(ns)}<span class="pop">번호 인기도 ${p > 0 ? "+" : ""}${p}%</span></button>`;
+    }).join("");
+    drawSlip();
+  }
+  function roll() {
+    const n = +$("count").value;
+    const { picks: p, tries } = generate(n, ctx, cryptoRand);
+    picks = p; sel = 0; render();
+    $("status").textContent = `무작위 조합 ${tries.toLocaleString()}개를 뽑아 ${n}개를 골랐습니다.`;
+  }
+  $("tickets").addEventListener("click", (e) => {
+    const b = e.target.closest(".tk"); if (!b) return;
+    sel = +b.dataset.i;
+    for (const t of $("tickets").children) t.setAttribute("aria-pressed", String(+t.dataset.i === sel));
+    drawSlip();
+  });
+  $("again").addEventListener("click", roll);
+  $("count").addEventListener("change", roll);
+  $("copy").addEventListener("click", async () => {
+    const text = `제${data.nextRound}회\n` + picks.map((ns, i) => `${L[i]} ${ns.join(" ")}`).join("\n");
+    try { await navigator.clipboard.writeText(text); $("status").textContent = "번호를 복사했습니다."; }
+    catch { $("status").textContent = "복사가 막혀 있습니다. 번호를 직접 선택해 복사하세요."; }
+  });
+
+  // ---- saved picks ----
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  const store = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch { return false; } };
+  async function sha256(s) {
+    try {
+      const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+      return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+    } catch { return null; }
+  }
+  const RANK = { 1: "1등", 2: "2등", 3: "3등", 4: "4등", 5: "5등" };
+  function renderSaved() {
+    const list = load();
+    if (!list.length) { $("saved").innerHTML = `<p class="mute">아직 저장한 번호가 없습니다. 위에서 번호를 뽑고 "이번 주 번호 저장"을 누르세요.</p>`; return; }
+    $("saved").innerHTML = list.slice().reverse().map((e) => {
+      const draw = byRound.get(e.round);
+      const rows = e.picks.map((ns, i) => {
+        const r = draw ? checkTicket(ns, draw) : null;
+        const res = r ? `${r.hit}개 일치${r.rank ? ` · <b>${RANK[r.rank]}</b>` : ""}` : "추첨 전";
+        return `<div class="row sm"><span class="lbl">${L[i]}</span>${ballHtml(ns, draw ? draw.n : [])}<span class="res">${res}</span></div>`;
+      }).join("");
+      const head = draw ? `당첨번호 ${draw.n.join(", ")} + ${draw.b}` : "결과는 데이터를 새로 받으면 표시됩니다";
+      return `<article class="entry"><header><b>제${e.round}회</b><span class="mute">${head}</span></header>${rows}<div class="hash">저장 ${e.savedAt} · 지문 ${e.hash ?? "계산 불가"}</div></article>`;
+    }).join("");
+  }
+  $("save").addEventListener("click", async () => {
+    if (!picks.length) return;
+    const now = new Date();
+    const savedAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${now.toTimeString().slice(0, 8)}`;
+    const entry = { round: data.nextRound, savedAt, picks: picks.map((p) => p.slice()) };
+    entry.hash = await sha256(JSON.stringify(entry));
+    const list = load();
+    list.push(entry);
+    $("status").textContent = store(list) ? `제${data.nextRound}회 번호를 저장했습니다.` : "이 브라우저에서는 저장할 수 없습니다.";
+    renderSaved();
+  });
+
+  // ---- check own numbers ----
+  $("checkForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ns = [...new Set(($("mine").value.match(/\d+/g) || []).map(Number))].sort((a, b) => a - b);
+    const out = $("checkOut");
+    if (ns.length !== 6 || ns.some((n) => n < 1 || n > 45)) { out.textContent = "1부터 45 사이의 서로 다른 숫자 6개를 입력하세요."; return; }
+    const f = flags(ns, ctx);
+    const p = pct(popularityScore(ns, ctx.perNumber));
+    const why = f.map((id) => RULES.find((r) => r.id === id).label);
+    out.innerHTML = `<div class="sm">${ballHtml(ns)}</div><p style="margin-top:10px">${f.length
+      ? `<span class="flag">인기 패턴 ${f.length}개에 해당합니다:</span> ${why.join(", ")}.`
+      : "걸리는 인기 패턴이 없습니다."} 번호 인기도 ${p > 0 ? "+" : ""}${p}%.</p>`;
+  });
+
+  // ---- evidence ----
+  {
+    const rows = [["필터 통과", val.clean, true], ["필터에 걸림", val.flagged, false]];
+    const max = Math.max(1.2, ...rows.map((r) => r[1].rank1_vs_random)) * 1.05;
+    $("meters").innerHTML = rows.map(([name, v, good]) => `<div class="meter"><span>${name}</span><div class="track" style="--one:${100 / max}%"><div class="fill${good ? " good" : ""}" style="width:${100 * v.rank1_vs_random / max}%"></div></div><span class="num">${v.rank1_vs_random.toFixed(2)}×</span></div>`).join("");
+    const diff = Math.round((1 - val.clean.rank1_vs_random / val.flagged.rank1_vs_random) * 100);
+    $("evText").textContent = `제${val.test_rounds[0]}~${val.test_rounds[1]}회 당첨번호 ${val.clean.rounds + val.flagged.rounds}개를 이 필터로 나눠 봤습니다(인기 번호는 그 이전 회차로만 계산). 필터를 통과한 조합이 당첨됐을 때 1등 당첨자가 걸러진 조합보다 약 ${diff}% 적었습니다. 차이가 크지는 않고, 한 회차의 결과는 크게 흔들립니다.`;
+  }
+
+  roll();
+  renderSaved();
+}
+</script>
+</body>
+</html>
