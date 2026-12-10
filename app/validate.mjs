@@ -8,7 +8,7 @@
 // Usage: node app/validate.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { RULES, flags, generate, checkTicket, popularityCutoff, mulberry32, TOTAL_COMBOS } from "./picker.js";
+import { RULES, flags, generate, checkTicket, popularityCutoff, mulberry32, TOTAL_COMBOS, generatePension, checkPension } from "./picker.js";
 
 const draws = JSON.parse(readFileSync(new URL("../data/draws/lotto645.json", import.meta.url)));
 const comb = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r = (r * (n - i)) / (i + 1); return r; };
@@ -38,6 +38,28 @@ const TRAIN = [88, 700];
     assert.equal(new Set(p).size, 6);
     assert.ok(p.every((n) => n >= 1 && n <= 45));
   }
+  // pension: 10 tickets, endings 0-9 once each, each group twice, all distinct
+  for (let seed = 1; seed <= 50; seed++) {
+    const t = generatePension(mulberry32(seed));
+    assert.equal(t.length, 10);
+    assert.deepEqual(t.map((x) => +x.six[5]).sort(), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    for (let g = 1; g <= 5; g++) assert.equal(t.filter((x) => x.group === g).length, 2);
+    assert.equal(new Set(t.map((x) => x.six)).size, 10);
+    assert.ok(t.every((x) => /^\d{6}$/.test(x.six)));
+    // exactly one ticket wins at least 7th prize against any draw
+    const draw = { g: 3, s: String(seed * 7919 % 1000000).padStart(6, "0"), bs: "000000" };
+    assert.ok(t.filter((x) => checkPension(x, draw).rank).length >= 1);
+  }
+  const pd = { g: 4, s: "408182", bs: "123456" };
+  assert.equal(checkPension({ group: 4, six: "408182" }, pd).rank, 1);
+  assert.equal(checkPension({ group: 2, six: "408182" }, pd).rank, 2);
+  assert.equal(checkPension({ group: 2, six: "908182" }, pd).rank, 3);
+  assert.equal(checkPension({ group: 2, six: "998182" }, pd).rank, 4);
+  assert.equal(checkPension({ group: 2, six: "999182" }, pd).rank, 5);
+  assert.equal(checkPension({ group: 2, six: "999982" }, pd).rank, 6);
+  assert.equal(checkPension({ group: 2, six: "999992" }, pd).rank, 7);
+  assert.equal(checkPension({ group: 2, six: "999999" }, pd).rank, null);
+  assert.equal(checkPension({ group: 1, six: "123456" }, pd).bonus, true);
   console.log("unit tests: ok");
 }
 

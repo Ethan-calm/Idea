@@ -106,6 +106,52 @@ export function checkTicket(ns, draw) {
   return { hit, bonus, rank };
 }
 
+// ---------------- Pension 720+ ----------------
+// Prizes are fixed amounts, so there is nothing to share and no "popular" numbers to avoid.
+// Every ticket has the same expected value. What a set of tickets can change is the spread:
+// 10 tickets with the 10 different last digits always contain exactly one 7th-prize ticket
+// (1,000 won), and 2 tickets per group cover all five groups.
+
+export const PENSION_PRIZES = {
+  1: "월 700만 원 × 20년", 2: "월 100만 원 × 10년", 3: "100만 원", 4: "10만 원",
+  5: "5만 원", 6: "5천 원", 7: "1천 원", bonus: "월 100만 원 × 10년",
+};
+
+export function generatePension(rand, count = 10) {
+  const endings = Array.from({ length: 10 }, (_, i) => i);
+  for (let i = 9; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [endings[i], endings[j]] = [endings[j], endings[i]];
+  }
+  const groups = Array.from({ length: count }, (_, i) => (i % 5) + 1);
+  for (let i = groups.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [groups[i], groups[j]] = [groups[j], groups[i]];
+  }
+  const tickets = [];
+  const seen = new Set();
+  for (let i = 0; i < count; i++) {
+    let six;
+    do {
+      six = Array.from({ length: 5 }, () => Math.floor(rand() * 10)).join("") + String(endings[i % 10]);
+    } while (seen.has(six));
+    seen.add(six);
+    tickets.push({ group: groups[i], six });
+  }
+  return tickets.sort((a, b) => a.six.slice(-1) - b.six.slice(-1));
+}
+
+// Rank of a pension ticket against a draw ({g: group, s: "six", bs: "bonus six"}).
+export function checkPension(t, draw) {
+  let suffix = 0;
+  for (let i = 5; i >= 0 && t.six[i] === draw.s[i]; i--) suffix++;
+  const bonus = t.six === draw.bs;
+  let rank = null;
+  if (suffix === 6) rank = t.group === draw.g ? 1 : 2;
+  else if (suffix >= 1) rank = 8 - suffix; // 5 digits -> 3rd ... 1 digit -> 7th
+  return { suffix, rank, bonus };
+}
+
 // Browser default: cryptographically secure random in [0, 1).
 export function cryptoRand() {
   const a = new Uint32Array(1);
