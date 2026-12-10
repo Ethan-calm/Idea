@@ -1,0 +1,2779 @@
+{
+  "data_date": "2026-12-04",
+  "last_draws": {
+    "lotto": {
+      "round": 1252,
+      "date": "2026-11-28",
+      "numbers": [
+        9,
+        19,
+        23,
+        28,
+        33,
+        44
+      ],
+      "bonus": 43
+    },
+    "pension": {
+      "round": 344,
+      "date": "2026-12-03",
+      "group": 2,
+      "six": "980317",
+      "bonus": "023986"
+    }
+  },
+  "next_rounds": {
+    "lotto": 1253,
+    "pension": 345,
+    "lotto_date": "2026-12-05",
+    "pension_date": "2026-12-10"
+  },
+  "weights_lotto": {
+    "균형": 18.6,
+    "미출현": 14.4,
+    "상승": 16.0,
+    "무작위": 19.2,
+    "동반": 14.0,
+    "혼합": 17.8
+  },
+  "weights_pension": {
+    "조별": 19.4,
+    "자리별": 18.7,
+    "추세": 18.5,
+    "무작위": 22.9,
+    "혼합": 20.5
+  },
+  "weights_status": "Reviewed Dec 04; weights unchanged due to small sample; next review 2027-01-01",
+  "data_limits": {
+    "lotto_local_draws": "1205..1252 (48 consecutive rounds); 100/300/whole archived only",
+    "pension_local_draws": "238..344 (107 consecutive rounds); whole 1..344 archived only",
+    "pension_full_groups": "anchored previous 343 group totals + group 2 for round 344"
+  },
+  "last_week_lotto": [
+    {
+      "rank": 1,
+      "model": "혼합",
+      "numbers": [
+        4,
+        15,
+        22,
+        23,
+        31,
+        42
+      ],
+      "hit": 1,
+      "matched": [
+        23
+      ],
+      "payout": 0
+    },
+    {
+      "rank": 2,
+      "model": "균형",
+      "numbers": [
+        6,
+        11,
+        18,
+        27,
+        31,
+        42
+      ],
+      "hit": 0,
+      "matched": [],
+      "payout": 0
+    },
+    {
+      "rank": 3,
+      "model": "균형",
+      "numbers": [
+        3,
+        13,
+        22,
+        25,
+        34,
+        44
+      ],
+      "hit": 1,
+      "matched": [
+        44
+      ],
+      "payout": 0
+    },
+    {
+      "rank": 4,
+      "model": "혼합",
+      "numbers": [
+        2,
+        10,
+        19,
+        29,
+        32,
+        45
+      ],
+      "hit": 1,
+      "matched": [
+        19
+      ],
+      "payout": 0
+    },
+    {
+      "rank": 5,
+      "model": "미출현",
+      "numbers": [
+        7,
+        9,
+        12,
+        17,
+        30,
+        39
+      ],
+      "hit": 1,
+      "matched": [
+        9
+      ],
+      "payout": 0
+    },
+    {
+      "rank": 6,
+      "model": "미출현",
+      "numbers": [
+        3,
+        17,
+        30,
+        33,
+        37,
+        41
+      ],
+      "hit": 1,
+      "matched": [
+        33
+      ],
+      "payout": 0
+    },
+    {
+      "rank": 7,
+      "model": "상승",
+      "numbers": [
+        2,
+        16,
+        18,
+        19,
+        28,
+        38
+      ],
+      "hit": 2,
+      "matched": [
+        19,
+        28
+      ],
+      "payout": 0
+    },
+    {
+      "rank": 8,
+      "model": "무작위",
+      "numbers": [
+        3,
+        6,
+        16,
+        25,
+        36,
+        38
+      ],
+      "hit": 0,
+      "matched": [],
+      "payout": 0
+    },
+    {
+      "rank": 9,
+      "model": "동반",
+      "numbers": [
+        13,
+        14,
+        18,
+        26,
+        38,
+        45
+      ],
+      "hit": 0,
+      "matched": [],
+      "payout": 0
+    },
+    {
+      "rank": 10,
+      "model": "무작위",
+      "numbers": [
+        17,
+        26,
+        30,
+        37,
+        38,
+        45
+      ],
+      "hit": 0,
+      "matched": [],
+      "payout": 0
+    }
+  ],
+  "last_week_pension": [
+    {
+      "rank": 1,
+      "model": "추세",
+      "group": 3,
+      "number": "154136",
+      "group_hit": false,
+      "suffix": 0,
+      "front5": 0,
+      "payout": 0
+    },
+    {
+      "rank": 2,
+      "model": "추세",
+      "group": 2,
+      "number": "756018",
+      "group_hit": true,
+      "suffix": 0,
+      "front5": 1,
+      "payout": 0
+    },
+    {
+      "rank": 3,
+      "model": "혼합",
+      "group": 5,
+      "number": "161925",
+      "group_hit": false,
+      "suffix": 0,
+      "front5": 0,
+      "payout": 0
+    },
+    {
+      "rank": 4,
+      "model": "자리별",
+      "group": 2,
+      "number": "634919",
+      "group_hit": true,
+      "suffix": 0,
+      "front5": 1,
+      "payout": 0
+    },
+    {
+      "rank": 5,
+      "model": "혼합",
+      "group": 4,
+      "number": "654320",
+      "group_hit": false,
+      "suffix": 0,
+      "front5": 1,
+      "payout": 0
+    },
+    {
+      "rank": 6,
+      "model": "자리별",
+      "group": 1,
+      "number": "641387",
+      "group_hit": false,
+      "suffix": 1,
+      "front5": 1,
+      "payout": 1000
+    },
+    {
+      "rank": 7,
+      "model": "조별",
+      "group": 1,
+      "number": "064583",
+      "group_hit": false,
+      "suffix": 0,
+      "front5": 0,
+      "payout": 0
+    },
+    {
+      "rank": 8,
+      "model": "조별",
+      "group": 5,
+      "number": "584261",
+      "group_hit": false,
+      "suffix": 0,
+      "front5": 1,
+      "payout": 0
+    },
+    {
+      "rank": 9,
+      "model": "무작위",
+      "group": 3,
+      "number": "052804",
+      "group_hit": false,
+      "suffix": 0,
+      "front5": 0,
+      "payout": 0
+    },
+    {
+      "rank": 10,
+      "model": "무작위",
+      "group": 4,
+      "number": "195092",
+      "group_hit": false,
+      "suffix": 0,
+      "front5": 0,
+      "payout": 0
+    }
+  ],
+  "last_week_summary": {
+    "lotto_hits_sum": 7,
+    "lotto_mean": 0.7,
+    "lotto_prize": 0,
+    "pension_suffix2plus": 0,
+    "pension_front5_mean": 0.5,
+    "pension_prize": 1000
+  },
+  "oos_actual_lotto": {
+    "균형": {
+      "games": 34,
+      "mean": 0.9706,
+      "hit3": 2,
+      "hit4": 0,
+      "max": 3,
+      "prize": 10000,
+      "sum_hits": 33,
+      "rate3": 5.88,
+      "vs_random_mean": 0.1706,
+      "rate4": 0.0
+    },
+    "미출현": {
+      "games": 34,
+      "mean": 0.7353,
+      "hit3": 1,
+      "hit4": 0,
+      "max": 3,
+      "prize": 5000,
+      "sum_hits": 25,
+      "rate3": 2.94,
+      "vs_random_mean": -0.0647,
+      "rate4": 0.0
+    },
+    "상승": {
+      "games": 17,
+      "mean": 0.8235,
+      "hit3": 1,
+      "hit4": 0,
+      "max": 3,
+      "prize": 5000,
+      "sum_hits": 14,
+      "rate3": 5.88,
+      "vs_random_mean": 0.0235,
+      "rate4": 0.0
+    },
+    "무작위": {
+      "games": 34,
+      "mean": 1.0,
+      "hit3": 2,
+      "hit4": 0,
+      "max": 3,
+      "prize": 10000,
+      "sum_hits": 34,
+      "rate3": 5.88,
+      "vs_random_mean": 0.2,
+      "rate4": 0.0
+    },
+    "동반": {
+      "games": 17,
+      "mean": 0.7647,
+      "hit3": 0,
+      "hit4": 0,
+      "max": 2,
+      "prize": 0,
+      "sum_hits": 13,
+      "rate3": 0.0,
+      "vs_random_mean": -0.0353,
+      "rate4": 0.0
+    },
+    "혼합": {
+      "games": 34,
+      "mean": 0.6765,
+      "hit3": 0,
+      "hit4": 0,
+      "max": 2,
+      "prize": 0,
+      "sum_hits": 23,
+      "rate3": 0.0,
+      "vs_random_mean": -0.1235,
+      "rate4": 0.0
+    }
+  },
+  "oos_forward_sim_last20": {
+    "균형": {
+      "games": 40,
+      "mean": 0.8,
+      "ge3_pct": 5.0,
+      "ge4_pct": 0.0,
+      "max": 3
+    },
+    "미출현": {
+      "games": 40,
+      "mean": 0.825,
+      "ge3_pct": 0.0,
+      "ge4_pct": 0.0,
+      "max": 2
+    },
+    "상승": {
+      "games": 20,
+      "mean": 0.85,
+      "ge3_pct": 0.0,
+      "ge4_pct": 0.0,
+      "max": 2
+    },
+    "무작위": {
+      "games": 40,
+      "mean": 0.875,
+      "ge3_pct": 2.5,
+      "ge4_pct": 0.0,
+      "max": 3
+    },
+    "동반": {
+      "games": 20,
+      "mean": 0.7,
+      "ge3_pct": 0.0,
+      "ge4_pct": 0.0,
+      "max": 2
+    },
+    "혼합": {
+      "games": 40,
+      "mean": 0.9,
+      "ge3_pct": 2.5,
+      "ge4_pct": 0.0,
+      "max": 3
+    }
+  },
+  "baseline_lotto_archived_unverified": {
+    "균형": {
+      "100": [
+        0.83,
+        2,
+        0
+      ],
+      "300": [
+        0.86,
+        3.7,
+        0.7
+      ],
+      "all": [
+        0.8,
+        2.5,
+        0.3,
+        4
+      ]
+    },
+    "미출현": {
+      "100": [
+        0.86,
+        2,
+        1
+      ],
+      "300": [
+        0.82,
+        1.7,
+        0.3
+      ],
+      "all": [
+        0.8,
+        1.8,
+        0.1,
+        4
+      ]
+    },
+    "상승": {
+      "100": [
+        0.69,
+        2,
+        0
+      ],
+      "300": [
+        0.75,
+        1.7,
+        0
+      ],
+      "all": [
+        0.82,
+        3.3,
+        0.2,
+        5
+      ]
+    },
+    "무작위": {
+      "100": [
+        0.82,
+        3,
+        0
+      ],
+      "300": [
+        0.8,
+        2.3,
+        0.3
+      ],
+      "all": [
+        0.79,
+        1.9,
+        0.4,
+        4
+      ]
+    },
+    "동반": {
+      "100": [
+        0.95,
+        5,
+        0
+      ],
+      "300": [
+        0.75,
+        3.7,
+        0
+      ],
+      "all": [
+        0.77,
+        3.1,
+        0.1,
+        5
+      ]
+    },
+    "혼합": {
+      "100": [
+        0.81,
+        3,
+        0
+      ],
+      "300": [
+        0.79,
+        2,
+        0
+      ],
+      "all": [
+        0.8,
+        2.2,
+        0.1,
+        4
+      ]
+    }
+  },
+  "pension_simulated_backtest": {
+    "50": {
+      "조별": {
+        "evaluated": 40,
+        "group_pct": 22.5,
+        "suffix_pct": [
+          7.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.625,
+        "position_mean": 0.7,
+        "last20": {
+          "suffix_ge2_pct": 0,
+          "front5_mean": 0.65
+        }
+      },
+      "자리별": {
+        "evaluated": 40,
+        "group_pct": 12.5,
+        "suffix_pct": [
+          2.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.575,
+        "position_mean": 0.6,
+        "last20": {
+          "suffix_ge2_pct": 0,
+          "front5_mean": 0.65
+        }
+      },
+      "추세": {
+        "evaluated": 40,
+        "group_pct": 17.5,
+        "suffix_pct": [
+          15.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.475,
+        "position_mean": 0.625,
+        "last20": {
+          "suffix_ge2_pct": 0,
+          "front5_mean": 0.35
+        }
+      },
+      "무작위": {
+        "evaluated": 40,
+        "group_pct": 30.0,
+        "suffix_pct": [
+          12.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.35,
+        "position_mean": 0.475,
+        "last20": {
+          "suffix_ge2_pct": 0,
+          "front5_mean": 0.15
+        }
+      },
+      "혼합": {
+        "evaluated": 40,
+        "group_pct": 15.0,
+        "suffix_pct": [
+          5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.45,
+        "position_mean": 0.5,
+        "last20": {
+          "suffix_ge2_pct": 0,
+          "front5_mean": 0.75
+        }
+      }
+    },
+    "100": {
+      "조별": {
+        "evaluated": 80,
+        "group_pct": 15.0,
+        "suffix_pct": [
+          10.0,
+          1.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.637,
+        "position_mean": 0.738,
+        "last20": {
+          "suffix_ge2_pct": 5,
+          "front5_mean": 0.85
+        }
+      },
+      "자리별": {
+        "evaluated": 80,
+        "group_pct": 18.75,
+        "suffix_pct": [
+          7.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.6,
+        "position_mean": 0.675,
+        "last20": {
+          "suffix_ge2_pct": 0,
+          "front5_mean": 0.6
+        }
+      },
+      "추세": {
+        "evaluated": 80,
+        "group_pct": 21.25,
+        "suffix_pct": [
+          10.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.388,
+        "position_mean": 0.487,
+        "last20": {
+          "suffix_ge2_pct": 0,
+          "front5_mean": 0.35
+        }
+      },
+      "무작위": {
+        "evaluated": 80,
+        "group_pct": 26.25,
+        "suffix_pct": [
+          7.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.412,
+        "position_mean": 0.487,
+        "last20": {
+          "suffix_ge2_pct": 0,
+          "front5_mean": 0.15
+        }
+      },
+      "혼합": {
+        "evaluated": 80,
+        "group_pct": 23.75,
+        "suffix_pct": [
+          8.75,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front5_mean": 0.5,
+        "position_mean": 0.588,
+        "last20": {
+          "suffix_ge2_pct": 0,
+          "front5_mean": 0.8
+        }
+      }
+    }
+  },
+  "pension_baseline_archived_unverified": {
+    "조별": {
+      "all_suffix1": 12.4,
+      "all_suffix2": 0.3
+    },
+    "자리별": {
+      "all_suffix1": 11.4,
+      "all_suffix2": 1.3
+    },
+    "추세": {
+      "all_suffix1": 8.8,
+      "all_suffix2": 1.3
+    },
+    "무작위": {
+      "all_suffix1": 9.8,
+      "all_suffix2": 2.0
+    },
+    "혼합": {
+      "all_suffix1": 8.1,
+      "all_suffix2": 1.0
+    }
+  },
+  "pension_oos_8week_verified": {
+    "조별": {
+      "tickets": 16,
+      "suffix_2_plus": 1,
+      "suffix_3_plus": 0,
+      "front5_mean": 0.875,
+      "payout_portfolio_only": 7000
+    },
+    "자리별": {
+      "tickets": 16,
+      "suffix_2_plus": 0,
+      "suffix_3_plus": 0,
+      "front5_mean": 0.875,
+      "payout_portfolio_only": 1000
+    },
+    "추세": {
+      "tickets": 16,
+      "suffix_2_plus": 0,
+      "suffix_3_plus": 0,
+      "front5_mean": 0.625,
+      "payout_portfolio_only": 0
+    },
+    "무작위": {
+      "tickets": 16,
+      "suffix_2_plus": 0,
+      "suffix_3_plus": 0,
+      "front5_mean": 0.563,
+      "payout_portfolio_only": 3000
+    },
+    "혼합": {
+      "tickets": 16,
+      "suffix_2_plus": 0,
+      "suffix_3_plus": 0,
+      "front5_mean": 0.438,
+      "payout_portfolio_only": 1000
+    }
+  },
+  "lotto_recommendations": [
+    {
+      "model": "균형",
+      "numbers": [
+        4,
+        11,
+        19,
+        31,
+        34,
+        38
+      ],
+      "odd_even": "3:3",
+      "low_high": "3:3",
+      "sum": 137,
+      "consecutive": 0,
+      "ranges": 5,
+      "prev_overlap": 1,
+      "prediction": 91.9,
+      "portfolio": 99.3,
+      "weighted": 95.0
+    },
+    {
+      "model": "균형",
+      "numbers": [
+        7,
+        9,
+        18,
+        27,
+        32,
+        42
+      ],
+      "odd_even": "3:3",
+      "low_high": "3:3",
+      "sum": 135,
+      "consecutive": 0,
+      "ranges": 5,
+      "prev_overlap": 1,
+      "prediction": 91.0,
+      "portfolio": 99.3,
+      "weighted": 94.5
+    },
+    {
+      "model": "혼합",
+      "numbers": [
+        2,
+        15,
+        22,
+        27,
+        34,
+        39
+      ],
+      "odd_even": "3:3",
+      "low_high": "3:3",
+      "sum": 139,
+      "consecutive": 0,
+      "ranges": 5,
+      "prev_overlap": 0,
+      "prediction": 88.5,
+      "portfolio": 99.3,
+      "weighted": 92.9
+    },
+    {
+      "model": "혼합",
+      "numbers": [
+        5,
+        13,
+        16,
+        25,
+        36,
+        38
+      ],
+      "odd_even": "3:3",
+      "low_high": "3:3",
+      "sum": 133,
+      "consecutive": 0,
+      "ranges": 5,
+      "prev_overlap": 0,
+      "prediction": 89.7,
+      "portfolio": 97.5,
+      "weighted": 92.9
+    },
+    {
+      "model": "미출현",
+      "numbers": [
+        3,
+        6,
+        12,
+        17,
+        20,
+        30
+      ],
+      "odd_even": "2:4",
+      "low_high": "5:1",
+      "sum": 88,
+      "consecutive": 0,
+      "ranges": 4,
+      "prev_overlap": 0,
+      "prediction": 75.5,
+      "portfolio": 97.5,
+      "weighted": 84.1
+    },
+    {
+      "model": "미출현",
+      "numbers": [
+        15,
+        17,
+        30,
+        37,
+        39,
+        43
+      ],
+      "odd_even": "5:1",
+      "low_high": "2:4",
+      "sum": 181,
+      "consecutive": 0,
+      "ranges": 3,
+      "prev_overlap": 0,
+      "prediction": 72.0,
+      "portfolio": 97.5,
+      "weighted": 82.0
+    },
+    {
+      "model": "상승",
+      "numbers": [
+        14,
+        16,
+        18,
+        23,
+        28,
+        42
+      ],
+      "odd_even": "1:5",
+      "low_high": "3:3",
+      "sum": 141,
+      "consecutive": 0,
+      "ranges": 4,
+      "prev_overlap": 2,
+      "prediction": 63.2,
+      "portfolio": 95.7,
+      "weighted": 76.1
+    },
+    {
+      "model": "무작위",
+      "numbers": [
+        10,
+        12,
+        31,
+        38,
+        41,
+        45
+      ],
+      "odd_even": "3:3",
+      "low_high": "2:4",
+      "sum": 177,
+      "consecutive": 0,
+      "ranges": 3,
+      "prev_overlap": 0,
+      "prediction": 50.0,
+      "portfolio": 95.7,
+      "weighted": 68.5
+    },
+    {
+      "model": "동반",
+      "numbers": [
+        1,
+        18,
+        21,
+        28,
+        44,
+        45
+      ],
+      "odd_even": "3:3",
+      "low_high": "3:3",
+      "sum": 157,
+      "consecutive": 1,
+      "ranges": 5,
+      "prev_overlap": 2,
+      "prediction": 47.2,
+      "portfolio": 97.5,
+      "weighted": 67.1
+    },
+    {
+      "model": "무작위",
+      "numbers": [
+        6,
+        10,
+        16,
+        25,
+        30,
+        44
+      ],
+      "odd_even": "1:5",
+      "low_high": "3:3",
+      "sum": 131,
+      "consecutive": 0,
+      "ranges": 5,
+      "prev_overlap": 1,
+      "prediction": 50.0,
+      "portfolio": 92.2,
+      "weighted": 67.1
+    }
+  ],
+  "pension_recommendations": [
+    {
+      "model": "추세",
+      "group": 3,
+      "six": "154132",
+      "group_frequency": 71,
+      "position_frequency100": [
+        12,
+        9,
+        19,
+        12,
+        9,
+        11
+      ],
+      "recent_trends": [
+        92,
+        75,
+        66
+      ],
+      "repetitions": 1,
+      "digit_sum": 16,
+      "last_position_matches": 0,
+      "prediction": 90.3,
+      "portfolio": 95,
+      "weighted": 92.1
+    },
+    {
+      "model": "혼합",
+      "group": 5,
+      "six": "754319",
+      "group_frequency": 65,
+      "position_frequency100": [
+        9,
+        9,
+        19,
+        13,
+        12,
+        11
+      ],
+      "recent_trends": [
+        83,
+        80,
+        86
+      ],
+      "repetitions": 0,
+      "digit_sum": 29,
+      "last_position_matches": 2,
+      "prediction": 84.6,
+      "portfolio": 87,
+      "weighted": 85.6
+    },
+    {
+      "model": "추세",
+      "group": 2,
+      "six": "294115",
+      "group_frequency": 59,
+      "position_frequency100": [
+        9,
+        7,
+        19,
+        12,
+        12,
+        12
+      ],
+      "recent_trends": [
+        81,
+        68,
+        66
+      ],
+      "repetitions": 1,
+      "digit_sum": 22,
+      "last_position_matches": 1,
+      "prediction": 87.8,
+      "portfolio": 82,
+      "weighted": 85.4
+    },
+    {
+      "model": "자리별",
+      "group": 2,
+      "six": "064913",
+      "group_frequency": 59,
+      "position_frequency100": [
+        13,
+        13,
+        19,
+        14,
+        12,
+        13
+      ],
+      "recent_trends": [
+        56,
+        70,
+        82
+      ],
+      "repetitions": 0,
+      "digit_sum": 23,
+      "last_position_matches": 1,
+      "prediction": 70.0,
+      "portfolio": 100,
+      "weighted": 81.9
+    },
+    {
+      "model": "혼합",
+      "group": 4,
+      "six": "651917",
+      "group_frequency": 80,
+      "position_frequency100": [
+        13,
+        9,
+        12,
+        14,
+        12,
+        9
+      ],
+      "recent_trends": [
+        67,
+        91,
+        96
+      ],
+      "repetitions": 1,
+      "digit_sum": 29,
+      "last_position_matches": 2,
+      "prediction": 80.8,
+      "portfolio": 82,
+      "weighted": 81.3
+    },
+    {
+      "model": "자리별",
+      "group": 1,
+      "six": "531928",
+      "group_frequency": 69,
+      "position_frequency100": [
+        12,
+        17,
+        12,
+        14,
+        12,
+        9
+      ],
+      "recent_trends": [
+        35,
+        62,
+        73
+      ],
+      "repetitions": 0,
+      "digit_sum": 28,
+      "last_position_matches": 0,
+      "prediction": 65.0,
+      "portfolio": 100,
+      "weighted": 78.9
+    },
+    {
+      "model": "조별",
+      "group": 1,
+      "six": "635214",
+      "group_frequency": 69,
+      "position_frequency100": [
+        13,
+        17,
+        11,
+        15,
+        12,
+        5
+      ],
+      "recent_trends": [
+        44,
+        67,
+        76
+      ],
+      "repetitions": 0,
+      "digit_sum": 21,
+      "last_position_matches": 1,
+      "prediction": 51.8,
+      "portfolio": 100,
+      "weighted": 71.0
+    },
+    {
+      "model": "무작위",
+      "group": 3,
+      "six": "716590",
+      "group_frequency": 71,
+      "position_frequency100": [
+        9,
+        7,
+        11,
+        12,
+        9,
+        12
+      ],
+      "recent_trends": [
+        19,
+        55,
+        59
+      ],
+      "repetitions": 0,
+      "digit_sum": 28,
+      "last_position_matches": 0,
+      "prediction": 50.0,
+      "portfolio": 100,
+      "weighted": 70.2
+    },
+    {
+      "model": "조별",
+      "group": 5,
+      "six": "934761",
+      "group_frequency": 65,
+      "position_frequency100": [
+        9,
+        17,
+        19,
+        11,
+        10,
+        9
+      ],
+      "recent_trends": [
+        49,
+        56,
+        66
+      ],
+      "repetitions": 0,
+      "digit_sum": 30,
+      "last_position_matches": 1,
+      "prediction": 50.3,
+      "portfolio": 100,
+      "weighted": 70.2
+    },
+    {
+      "model": "무작위",
+      "group": 4,
+      "six": "671236",
+      "group_frequency": 80,
+      "position_frequency100": [
+        13,
+        6,
+        12,
+        15,
+        9,
+        9
+      ],
+      "recent_trends": [
+        28,
+        54,
+        61
+      ],
+      "repetitions": 1,
+      "digit_sum": 25,
+      "last_position_matches": 0,
+      "prediction": 50.0,
+      "portfolio": 82,
+      "weighted": 63.0
+    }
+  ],
+  "checks": {
+    "lotto": {
+      "unique_combinations": 10,
+      "unique_numbers": 38,
+      "max_number_repeats": 3,
+      "numbers_over_3": {},
+      "max_pair_overlap": 2,
+      "overlap_exceptions": []
+    },
+    "pension": {
+      "groups": {
+        "3": 2,
+        "5": 2,
+        "2": 2,
+        "4": 2,
+        "1": 2
+      },
+      "endings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "unique_full6": 10,
+      "unique_last2": 10,
+      "recent4_repeat": 0,
+      "max_pair_position_overlap": 2
+    }
+  },
+  "lotto_frequency": {
+    "10": [
+      [
+        18,
+        5
+      ],
+      [
+        28,
+        4
+      ],
+      [
+        38,
+        3
+      ],
+      [
+        42,
+        3
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        23,
+        3
+      ],
+      [
+        27,
+        3
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        44,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        34,
+        2
+      ]
+    ],
+    "20": [
+      [
+        18,
+        7
+      ],
+      [
+        38,
+        5
+      ],
+      [
+        23,
+        5
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        19,
+        4
+      ],
+      [
+        43,
+        4
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        34,
+        4
+      ],
+      [
+        42,
+        4
+      ],
+      [
+        28,
+        4
+      ]
+    ],
+    "40": [
+      [
+        18,
+        11
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        28,
+        10
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        19,
+        8
+      ],
+      [
+        42,
+        8
+      ],
+      [
+        38,
+        7
+      ],
+      [
+        44,
+        7
+      ],
+      [
+        31,
+        7
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        34,
+        7
+      ],
+      [
+        16,
+        7
+      ]
+    ]
+  },
+  "lotto_absence": [
+    [
+      17,
+      26
+    ],
+    [
+      30,
+      24
+    ],
+    [
+      3,
+      22
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      15,
+      17
+    ],
+    [
+      39,
+      17
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      37,
+      15
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      31,
+      10
+    ]
+  ],
+  "pension_groups": {
+    "1": 69,
+    "2": 59,
+    "3": 71,
+    "4": 80,
+    "5": 65
+  },
+  "pension_recent_groups": {
+    "10": {
+      "4": 3,
+      "5": 1,
+      "3": 3,
+      "1": 2,
+      "2": 1
+    },
+    "30": {
+      "2": 6,
+      "3": 11,
+      "5": 4,
+      "4": 7,
+      "1": 2
+    },
+    "50": {
+      "3": 14,
+      "1": 5,
+      "5": 8,
+      "2": 10,
+      "4": 13
+    }
+  },
+  "pension_recent_topdigit": {
+    "10": {
+      "0": [
+        [
+          "1",
+          3
+        ],
+        [
+          "2",
+          1
+        ],
+        [
+          "7",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "5",
+          3
+        ],
+        [
+          "9",
+          3
+        ],
+        [
+          "6",
+          1
+        ]
+      ],
+      "2": [
+        [
+          "4",
+          4
+        ],
+        [
+          "1",
+          2
+        ],
+        [
+          "9",
+          1
+        ]
+      ],
+      "3": [
+        [
+          "1",
+          3
+        ],
+        [
+          "3",
+          2
+        ],
+        [
+          "9",
+          2
+        ]
+      ],
+      "4": [
+        [
+          "1",
+          4
+        ],
+        [
+          "3",
+          2
+        ],
+        [
+          "5",
+          1
+        ]
+      ],
+      "5": [
+        [
+          "1",
+          2
+        ],
+        [
+          "4",
+          2
+        ],
+        [
+          "2",
+          2
+        ]
+      ]
+    },
+    "30": {
+      "0": [
+        [
+          "6",
+          6
+        ],
+        [
+          "1",
+          5
+        ],
+        [
+          "5",
+          3
+        ]
+      ],
+      "1": [
+        [
+          "0",
+          5
+        ],
+        [
+          "3",
+          4
+        ],
+        [
+          "9",
+          4
+        ]
+      ],
+      "2": [
+        [
+          "1",
+          7
+        ],
+        [
+          "4",
+          6
+        ],
+        [
+          "6",
+          4
+        ]
+      ],
+      "3": [
+        [
+          "3",
+          6
+        ],
+        [
+          "5",
+          5
+        ],
+        [
+          "9",
+          5
+        ]
+      ],
+      "4": [
+        [
+          "1",
+          8
+        ],
+        [
+          "3",
+          4
+        ],
+        [
+          "8",
+          3
+        ]
+      ],
+      "5": [
+        [
+          "2",
+          5
+        ],
+        [
+          "0",
+          4
+        ],
+        [
+          "7",
+          4
+        ]
+      ]
+    },
+    "50": {
+      "0": [
+        [
+          "6",
+          9
+        ],
+        [
+          "7",
+          5
+        ],
+        [
+          "4",
+          5
+        ]
+      ],
+      "1": [
+        [
+          "3",
+          8
+        ],
+        [
+          "5",
+          7
+        ],
+        [
+          "6",
+          7
+        ]
+      ],
+      "2": [
+        [
+          "1",
+          10
+        ],
+        [
+          "4",
+          8
+        ],
+        [
+          "6",
+          6
+        ]
+      ],
+      "3": [
+        [
+          "9",
+          10
+        ],
+        [
+          "3",
+          9
+        ],
+        [
+          "5",
+          8
+        ]
+      ],
+      "4": [
+        [
+          "1",
+          10
+        ],
+        [
+          "4",
+          6
+        ],
+        [
+          "9",
+          5
+        ]
+      ],
+      "5": [
+        [
+          "9",
+          7
+        ],
+        [
+          "2",
+          6
+        ],
+        [
+          "0",
+          6
+        ]
+      ]
+    },
+    "100": {
+      "0": [
+        [
+          "0",
+          13
+        ],
+        [
+          "6",
+          13
+        ],
+        [
+          "1",
+          12
+        ]
+      ],
+      "1": [
+        [
+          "3",
+          17
+        ],
+        [
+          "6",
+          13
+        ],
+        [
+          "4",
+          12
+        ]
+      ],
+      "2": [
+        [
+          "4",
+          19
+        ],
+        [
+          "1",
+          12
+        ],
+        [
+          "6",
+          11
+        ]
+      ],
+      "3": [
+        [
+          "2",
+          15
+        ],
+        [
+          "9",
+          14
+        ],
+        [
+          "3",
+          13
+        ]
+      ],
+      "4": [
+        [
+          "8",
+          12
+        ],
+        [
+          "2",
+          12
+        ],
+        [
+          "1",
+          12
+        ]
+      ],
+      "5": [
+        [
+          "3",
+          13
+        ],
+        [
+          "0",
+          12
+        ],
+        [
+          "5",
+          12
+        ]
+      ]
+    }
+  },
+  "cumulative_17weeks": {
+    "cost_lotto": 170000,
+    "cost_pension": 170000,
+    "payout_lotto": 30000,
+    "payout_pension": 20000
+  },
+  "retrieval_provenance": {
+    "official": "Both official result pages inaccessible; independent published results cross-checked",
+    "lotto_crosscheck": "2026-11-28 round1252 9 19 23 28 33 44 bonus43 from Yonhap and Todaylotto",
+    "pension_crosscheck": "2026-12-03 round344 2조980317 bonus023986 from Econovill and Notice Lotto",
+    "scripts": "new generator reuses exact V3.0-family model functions from previous run; full old source retained in archive"
+  },
+  "eval_warning": "Prior OOS 16-week aggregate is inherited from saved record; exact all-round original source not fully reverified. Simulated 20/50/100 tests are fresh local-history experiments and NOT the inaccessible full V3.0 historical execution.",
+  "four_week_review": {
+    "lotto": {
+      "균형": {
+        "n": 8,
+        "mean": 1,
+        "ge3": 0,
+        "ge3_pct": 0.0
+      },
+      "미출현": {
+        "n": 8,
+        "mean": 0.75,
+        "ge3": 0,
+        "ge3_pct": 0.0
+      },
+      "상승": {
+        "n": 4,
+        "mean": 0.75,
+        "ge3": 0,
+        "ge3_pct": 0.0
+      },
+      "무작위": {
+        "n": 8,
+        "mean": 0.875,
+        "ge3": 1,
+        "ge3_pct": 12.5
+      },
+      "동반": {
+        "n": 4,
+        "mean": 0.75,
+        "ge3": 0,
+        "ge3_pct": 0.0
+      },
+      "혼합": {
+        "n": 8,
+        "mean": 0.375,
+        "ge3": 0,
+        "ge3_pct": 0.0
+      }
+    },
+    "pension": {
+      "조별": {
+        "n": 8,
+        "front5_mean": 0.875,
+        "ge2": 1,
+        "ge2_pct": 12.5
+      },
+      "자리별": {
+        "n": 8,
+        "front5_mean": 1,
+        "ge2": 0,
+        "ge2_pct": 0.0
+      },
+      "추세": {
+        "n": 8,
+        "front5_mean": 0.625,
+        "ge2": 0,
+        "ge2_pct": 0.0
+      },
+      "무작위": {
+        "n": 8,
+        "front5_mean": 0.5,
+        "ge2": 0,
+        "ge2_pct": 0.0
+      },
+      "혼합": {
+        "n": 8,
+        "front5_mean": 0.5,
+        "ge2": 0,
+        "ge2_pct": 0.0
+      }
+    },
+    "decision": "retain all weights; small samples, no reliable difference"
+  },
+  "raw_draws_lotto": {
+    "1205": [
+      1,
+      4,
+      16,
+      23,
+      31,
+      41
+    ],
+    "1206": [
+      1,
+      3,
+      17,
+      26,
+      27,
+      42
+    ],
+    "1207": [
+      10,
+      22,
+      24,
+      27,
+      38,
+      45
+    ],
+    "1208": [
+      6,
+      27,
+      30,
+      36,
+      38,
+      42
+    ],
+    "1209": [
+      2,
+      17,
+      20,
+      35,
+      37,
+      39
+    ],
+    "1210": [
+      1,
+      7,
+      9,
+      17,
+      27,
+      38
+    ],
+    "1211": [
+      23,
+      26,
+      27,
+      35,
+      38,
+      40
+    ],
+    "1212": [
+      5,
+      8,
+      25,
+      31,
+      41,
+      44
+    ],
+    "1213": [
+      5,
+      11,
+      25,
+      27,
+      36,
+      38
+    ],
+    "1214": [
+      10,
+      15,
+      19,
+      27,
+      30,
+      33
+    ],
+    "1215": [
+      13,
+      15,
+      19,
+      21,
+      44,
+      45
+    ],
+    "1216": [
+      3,
+      10,
+      14,
+      15,
+      23,
+      24
+    ],
+    "1217": [
+      8,
+      10,
+      15,
+      20,
+      29,
+      31
+    ],
+    "1218": [
+      3,
+      28,
+      31,
+      32,
+      42,
+      45
+    ],
+    "1219": [
+      1,
+      2,
+      15,
+      28,
+      39,
+      45
+    ],
+    "1220": [
+      2,
+      22,
+      25,
+      28,
+      34,
+      43
+    ],
+    "1221": [
+      6,
+      13,
+      18,
+      28,
+      30,
+      36
+    ],
+    "1222": [
+      4,
+      11,
+      17,
+      22,
+      32,
+      41
+    ],
+    "1223": [
+      16,
+      18,
+      20,
+      32,
+      33,
+      39
+    ],
+    "1224": [
+      9,
+      18,
+      21,
+      27,
+      44,
+      45
+    ],
+    "1225": [
+      8,
+      9,
+      19,
+      25,
+      41,
+      42
+    ],
+    "1226": [
+      4,
+      6,
+      13,
+      17,
+      26,
+      28
+    ],
+    "1227": [
+      1,
+      14,
+      16,
+      34,
+      41,
+      44
+    ],
+    "1228": [
+      24,
+      29,
+      30,
+      31,
+      35,
+      44
+    ],
+    "1229": [
+      12,
+      13,
+      29,
+      34,
+      37,
+      42
+    ],
+    "1230": [
+      3,
+      8,
+      9,
+      22,
+      28,
+      42
+    ],
+    "1231": [
+      4,
+      13,
+      14,
+      18,
+      31,
+      38
+    ],
+    "1232": [
+      12,
+      15,
+      19,
+      22,
+      24,
+      36
+    ],
+    "1233": [
+      2,
+      7,
+      20,
+      25,
+      37,
+      40
+    ],
+    "1234": [
+      1,
+      15,
+      19,
+      31,
+      35,
+      43
+    ],
+    "1235": [
+      6,
+      7,
+      11,
+      15,
+      39,
+      43
+    ],
+    "1236": [
+      12,
+      18,
+      21,
+      29,
+      34,
+      38
+    ],
+    "1237": [
+      10,
+      20,
+      23,
+      34,
+      37,
+      40
+    ],
+    "1238": [
+      2,
+      13,
+      18,
+      32,
+      38,
+      42
+    ],
+    "1239": [
+      11,
+      13,
+      22,
+      32,
+      33,
+      36
+    ],
+    "1240": [
+      11,
+      13,
+      19,
+      20,
+      31,
+      44
+    ],
+    "1241": [
+      7,
+      13,
+      16,
+      23,
+      24,
+      43
+    ],
+    "1242": [
+      2,
+      4,
+      10,
+      16,
+      31,
+      41
+    ],
+    "1243": [
+      9,
+      18,
+      24,
+      38,
+      43,
+      44
+    ],
+    "1244": [
+      1,
+      13,
+      18,
+      26,
+      34,
+      38
+    ],
+    "1245": [
+      4,
+      5,
+      25,
+      28,
+      32,
+      42
+    ],
+    "1246": [
+      16,
+      22,
+      23,
+      24,
+      27,
+      28
+    ],
+    "1247": [
+      8,
+      14,
+      21,
+      22,
+      42,
+      45
+    ],
+    "1248": [
+      16,
+      18,
+      27,
+      36,
+      38,
+      42
+    ],
+    "1249": [
+      2,
+      11,
+      16,
+      25,
+      34,
+      35
+    ],
+    "1250": [
+      1,
+      5,
+      18,
+      23,
+      27,
+      28
+    ],
+    "1251": [
+      14,
+      18,
+      19,
+      29,
+      40,
+      45
+    ],
+    "1252": [
+      9,
+      19,
+      23,
+      28,
+      33,
+      44
+    ]
+  },
+  "raw_draws_pension": {
+    "238": {
+      "group": 5,
+      "six": "988942"
+    },
+    "239": {
+      "group": 4,
+      "six": "277326"
+    },
+    "240": {
+      "group": 4,
+      "six": "446648"
+    },
+    "241": {
+      "group": 2,
+      "six": "106716"
+    },
+    "242": {
+      "group": 1,
+      "six": "323164"
+    },
+    "243": {
+      "group": 2,
+      "six": "084982"
+    },
+    "244": {
+      "group": 5,
+      "six": "033337"
+    },
+    "245": {
+      "group": 1,
+      "six": "179273"
+    },
+    "246": {
+      "group": 3,
+      "six": "176069"
+    },
+    "247": {
+      "group": 2,
+      "six": "490590"
+    },
+    "248": {
+      "group": 2,
+      "six": "024992"
+    },
+    "249": {
+      "group": 1,
+      "six": "090785"
+    },
+    "250": {
+      "group": 3,
+      "six": "437950"
+    },
+    "251": {
+      "group": 4,
+      "six": "346196"
+    },
+    "252": {
+      "group": 4,
+      "six": "002228"
+    },
+    "253": {
+      "group": 4,
+      "six": "484010"
+    },
+    "254": {
+      "group": 5,
+      "six": "045083"
+    },
+    "255": {
+      "group": 4,
+      "six": "941271"
+    },
+    "256": {
+      "group": 5,
+      "six": "584766"
+    },
+    "257": {
+      "group": 3,
+      "six": "566239"
+    },
+    "258": {
+      "group": 1,
+      "six": "265256"
+    },
+    "259": {
+      "group": 3,
+      "six": "707288"
+    },
+    "260": {
+      "group": 1,
+      "six": "235108"
+    },
+    "261": {
+      "group": 1,
+      "six": "844061"
+    },
+    "262": {
+      "group": 3,
+      "six": "564583"
+    },
+    "263": {
+      "group": 5,
+      "six": "162265"
+    },
+    "264": {
+      "group": 2,
+      "six": "063053"
+    },
+    "265": {
+      "group": 5,
+      "six": "802320"
+    },
+    "266": {
+      "group": 4,
+      "six": "015192"
+    },
+    "267": {
+      "group": 2,
+      "six": "832963"
+    },
+    "268": {
+      "group": 2,
+      "six": "736358"
+    },
+    "269": {
+      "group": 3,
+      "six": "443545"
+    },
+    "270": {
+      "group": 4,
+      "six": "593142"
+    },
+    "271": {
+      "group": 3,
+      "six": "887155"
+    },
+    "272": {
+      "group": 2,
+      "six": "178408"
+    },
+    "273": {
+      "group": 1,
+      "six": "415223"
+    },
+    "274": {
+      "group": 5,
+      "six": "574627"
+    },
+    "275": {
+      "group": 1,
+      "six": "038875"
+    },
+    "276": {
+      "group": 5,
+      "six": "168238"
+    },
+    "277": {
+      "group": 4,
+      "six": "515680"
+    },
+    "278": {
+      "group": 2,
+      "six": "634676"
+    },
+    "279": {
+      "group": 1,
+      "six": "728822"
+    },
+    "280": {
+      "group": 1,
+      "six": "904181"
+    },
+    "281": {
+      "group": 2,
+      "six": "932867"
+    },
+    "282": {
+      "group": 3,
+      "six": "034844"
+    },
+    "283": {
+      "group": 3,
+      "six": "653503"
+    },
+    "284": {
+      "group": 2,
+      "six": "289027"
+    },
+    "285": {
+      "group": 1,
+      "six": "539742"
+    },
+    "286": {
+      "group": 2,
+      "six": "824756"
+    },
+    "287": {
+      "group": 5,
+      "six": "614749"
+    },
+    "288": {
+      "group": 5,
+      "six": "112703"
+    },
+    "289": {
+      "group": 3,
+      "six": "585935"
+    },
+    "290": {
+      "group": 5,
+      "six": "200115"
+    },
+    "291": {
+      "group": 4,
+      "six": "149309"
+    },
+    "292": {
+      "group": 4,
+      "six": "971630"
+    },
+    "293": {
+      "group": 3,
+      "six": "650321"
+    },
+    "294": {
+      "group": 1,
+      "six": "746186"
+    },
+    "295": {
+      "group": 3,
+      "six": "751272"
+    },
+    "296": {
+      "group": 1,
+      "six": "667975"
+    },
+    "297": {
+      "group": 5,
+      "six": "444163"
+    },
+    "298": {
+      "group": 3,
+      "six": "960211"
+    },
+    "299": {
+      "group": 2,
+      "six": "282945"
+    },
+    "300": {
+      "group": 1,
+      "six": "455490"
+    },
+    "301": {
+      "group": 4,
+      "six": "748559"
+    },
+    "302": {
+      "group": 4,
+      "six": "639927"
+    },
+    "303": {
+      "group": 4,
+      "six": "639566"
+    },
+    "304": {
+      "group": 5,
+      "six": "234931"
+    },
+    "305": {
+      "group": 2,
+      "six": "331316"
+    },
+    "306": {
+      "group": 4,
+      "six": "545380"
+    },
+    "307": {
+      "group": 1,
+      "six": "987645"
+    },
+    "308": {
+      "group": 5,
+      "six": "920388"
+    },
+    "309": {
+      "group": 4,
+      "six": "867549"
+    },
+    "310": {
+      "group": 3,
+      "six": "056204"
+    },
+    "311": {
+      "group": 4,
+      "six": "382268"
+    },
+    "312": {
+      "group": 2,
+      "six": "861949"
+    },
+    "313": {
+      "group": 5,
+      "six": "726493"
+    },
+    "314": {
+      "group": 2,
+      "six": "060727"
+    },
+    "315": {
+      "group": 2,
+      "six": "537530"
+    },
+    "316": {
+      "group": 3,
+      "six": "331818"
+    },
+    "317": {
+      "group": 3,
+      "six": "827917"
+    },
+    "318": {
+      "group": 5,
+      "six": "401384"
+    },
+    "319": {
+      "group": 3,
+      "six": "201327"
+    },
+    "320": {
+      "group": 5,
+      "six": "766487"
+    },
+    "321": {
+      "group": 5,
+      "six": "686709"
+    },
+    "322": {
+      "group": 2,
+      "six": "119392"
+    },
+    "323": {
+      "group": 4,
+      "six": "604270"
+    },
+    "324": {
+      "group": 2,
+      "six": "485216"
+    },
+    "325": {
+      "group": 3,
+      "six": "011391"
+    },
+    "326": {
+      "group": 2,
+      "six": "502733"
+    },
+    "327": {
+      "group": 3,
+      "six": "221540"
+    },
+    "328": {
+      "group": 3,
+      "six": "644513"
+    },
+    "329": {
+      "group": 3,
+      "six": "642752"
+    },
+    "330": {
+      "group": 4,
+      "six": "125905"
+    },
+    "331": {
+      "group": 3,
+      "six": "439582"
+    },
+    "332": {
+      "group": 4,
+      "six": "698740"
+    },
+    "333": {
+      "group": 4,
+      "six": "008973"
+    },
+    "334": {
+      "group": 2,
+      "six": "956029"
+    },
+    "335": {
+      "group": 4,
+      "six": "259311"
+    },
+    "336": {
+      "group": 5,
+      "six": "791034"
+    },
+    "337": {
+      "group": 3,
+      "six": "668912"
+    },
+    "338": {
+      "group": 1,
+      "six": "354154"
+    },
+    "339": {
+      "group": 3,
+      "six": "136515"
+    },
+    "340": {
+      "group": 4,
+      "six": "194892"
+    },
+    "341": {
+      "group": 3,
+      "six": "194929"
+    },
+    "342": {
+      "group": 4,
+      "six": "051131"
+    },
+    "343": {
+      "group": 1,
+      "six": "574169"
+    },
+    "344": {
+      "group": 2,
+      "six": "980317"
+    }
+  },
+  "source_urls": [
+    "https://www.dhlottery.co.kr/lt645/result",
+    "https://www.dhlottery.co.kr/pt720/result",
+    "https://www.yna.co.kr/view/AKR20261128051800002",
+    "https://todaylotto.kr/draws",
+    "https://www.econovill.com/news/articleView.html?idxno=759524",
+    "https://www.noticedev.com/lotto720/rounds/list/?dateEnd=2026-12-03&dateStart=2020-05-07&page=1"
+  ],
+  "scoring_limit": "Original preserved sampler scores do not directly include backtest as a scoring term. Weight adjustment is additive in final score. Portfolio score is not a probability. Pension candidate score is calculated at selection time.",
+  "simulation_limit": "Lotto recent20 uses 180 candidate attempts vs 2200 for published candidates; pension standalone sampling uses a weekly seed and does not reproduce a full 10-ticket portfolio."
+}
