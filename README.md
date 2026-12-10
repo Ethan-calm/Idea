@@ -27,6 +27,7 @@ cd app && python3 -m http.server 8000
 
 | 경로 | 내용 |
 |---|---|
+| `dist/index.html` | 게시용 한 파일 페이지 (`scripts/bundle_page.py`가 app/의 파일을 묶어 생성) |
 | `app/index.html` | 추천 화면 (번호 뽑기, 용지 표시, 내 번호 검사, 저장·결과 확인) |
 | `app/picker.js` | 번호 생성과 인기 패턴 필터 |
 | `app/picks.js` | 이번 주 추천 번호 (`scripts/make_weekly_picks.mjs`가 생성, 기록은 `data/picks/`) |

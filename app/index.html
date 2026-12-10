@@ -96,6 +96,12 @@ select,input[type=text]{min-height:44px;font:16px "IBM Plex Sans KR",sans-serif;
 .sm .dg{width:26px;font-size:14px}
 .sm .grp{font-size:14px;padding:4px 7px}
 </style>
+<script>
+window.addEventListener("error", function (e) {
+  var el = document.getElementById("whenL");
+  if (el) el.textContent = "오류: " + (e.message || "스크립트를 불러오지 못했습니다") + " (새로고침해 보세요)";
+});
+</script>
 </head>
 <body>
 <header class="band top"><div class="wrap">
@@ -204,7 +210,7 @@ import picks from "./picks.js";
 
   $("whenL").textContent = `로또 제${data.nextRound}회 · ${fmtDate(data.nextDate)} 추첨`;
   if (data.nextPensionRound) $("whenP").textContent = `연금 제${data.nextPensionRound}회 · ${fmtDate(data.nextPensionDate)} 추첨`;
-  $("updated").textContent = `당첨번호 데이터: 로또 ${data.draws.at(-1).r}회, 연금 ${data.pension?.at(-1)?.r ?? "-"}회까지 (${data.updated} 갱신). 복권은 오락입니다. 정해 둔 예산 안에서만 구매하세요.`;
+  $("updated").textContent = `당첨번호 데이터: 로또 ${data.draws[data.draws.length - 1].r}회, 연금 ${data.pension && data.pension.length ? data.pension[data.pension.length - 1].r : "-"}회까지 (${data.updated} 갱신). 복권은 오락입니다. 정해 둔 예산 안에서만 구매하세요.`;
   $("grid").innerHTML = Array.from({ length: 45 }, (_, i) => `<div class="cell" data-n="${i + 1}">${i + 1}</div>`).join("");
   $("rules").innerHTML = RULES.map((r) => `<li>${r.label} 제외</li>`).join("");
 
